@@ -43,37 +43,35 @@ const Gesture = (() => {
     }
     requestAnimationFrame(loop);
   }
-  /* 손 하나의 모양을 분석한다 */
   function analyse(p) {
     const vw = video.videoWidth || 640, vh = video.videoHeight || 480, d = (a, b) => Math.hypot((a.x - b.x) * vw, (a.y - b.y) * vh);
     const palmPx = d(p[0], p[9]) || 1, palm = palmPx / vh;
     const open = [8, 12, 16, 20].reduce((s, i) => s + d(p[i], p[0]), 0) / 4 / palmPx;
-    const ext = [[8, 6], [12, 10], [16, 14], [20, 18]].map(([t, j]) => d(p[t], p[0]) > d(p[j], p[0]) * 1.12);   // 검지·중지·약지·소지가 펴졌는가
-    const thumbOut = d(p[4], p[5]) > palmPx * 0.85;                                                                 // 엄지가 검지 뿌리에서 멀리 떨어졌는가
+    const ext = [[8, 6], [12, 10], [16, 14], [20, 18]].map(([t, j]) => d(p[t], p[0]) > d(p[j], p[0]) * 1.12);
+    const thumbOut = d(p[4], p[5]) > palmPx * 0.85;
     const thumbUp = thumbOut && !ext.some(Boolean) && (p[0].y - p[4].y) * vh > palmPx * 0.9;
     const index = ext[0] && !ext[1] && !ext[2] && !ext[3];
     const ok = d(p[4], p[8]) < palmPx * 0.35 && ext[1] && ext[2] && ext[3];
     const up = p[9].y < p[0].y;
     const xs = p.map(q => q.x * vw), ys = p.map(q => q.y * vh), bw = Math.max(...xs) - Math.min(...xs), bh = Math.max(...ys) - Math.min(...ys);
-    const edge = up && open > 1.4 && bw < bh * 0.5;                                    // 손을 옆으로 세운 모양 (합장하면 한 손처럼 보인다)
+    const edge = up && open > 1.4 && bw < bh * 0.5;
     let pose = open > OPEN ? 'open' : open < FIST ? 'fist' : 'hand';
     if (ok) pose = 'ok'; else if (thumbUp) pose = 'thumb'; else if (index) pose = 'index';
     return { palm, palmPx, open, pose, up, edge, cx: (p[0].x + p[9].x) / 2 * vw, cy: (p[0].y + p[9].y) / 2 * vh };
   }
   function features(hands) {
     const a = hands.map(analyse), f = a[0];
-    if (a.length === 2) {                                                                         // 두 손을 모으면 합장
+    if (a.length === 2) {
       const dist = Math.hypot(a[0].cx - a[1].cx, a[0].cy - a[1].cy), mp = (a[0].palmPx + a[1].palmPx) / 2;
       if (dist < mp * 2.2 && a[0].up && a[1].up && a[0].open > 1.2 && a[1].open > 1.2) return { ...f, pose: 'pray' };
     }
     return f;
   }
-  /* 손이 그린 길이 얼마나 돌았는지(라디안). 크게 한 바퀴 가까이 돌면 세탁기 동작 */
   function spinAngle(tr) {
     if (tr.length < 14) return 0;
     const mx = tr.reduce((s, q) => s + q.x, 0) / tr.length, my = tr.reduce((s, q) => s + q.y, 0) / tr.length;
     const R = tr.reduce((s, q) => s + Math.hypot(q.x - mx, q.y - my), 0) / tr.length;
-    if (R < tr[tr.length - 1].r * 0.6) return 0;                                  // 너무 작은 떨림은 무시
+    if (R < tr[tr.length - 1].r * 0.6) return 0;
     let sum = 0;
     for (let i = 1; i < tr.length; i++) {
       let d = Math.atan2(tr[i].y - my, tr[i].x - mx) - Math.atan2(tr[i - 1].y - my, tr[i - 1].x - mx);
@@ -87,13 +85,13 @@ const Gesture = (() => {
     const now = performance.now();
     if (!f) { S.trail.length = 0; cb.onStatus && cb.onStatus('none'); if (now - S.lost > 500 && S.phase !== 'idle') { S.phase = 'idle'; S.since = 0; cb.onProgress && mode === 'call' && cb.onProgress(0); } return; }
     S.lost = now; S.size = S.size ? S.size * 0.6 + f.palm * 0.4 : f.palm;
-    const fist = f.open < FIST, open = f.open > OPEN;                       // 흐름 판정은 손가락 펴짐 정도로만 (엄지·검지 모양에 흔들리지 않게)
+    const fist = f.open < FIST, open = f.open > OPEN;
     cb.onStatus && cb.onStatus(f.pose, f.open);
     S.trail.push({ t: now, x: f.cx, y: f.cy, r: f.palmPx }); while (S.trail.length && now - S.trail[0].t > 2000) S.trail.shift();
     if (mode === 'send' && (S.phase === 'idle' || S.phase === 'open') && now > S.phGuard && now > S.guard && Math.abs(spinAngle(S.trail)) > 5.0) {
       S.phGuard = now + 1800; S.trail.length = 0; cb.onPhrase && cb.onPhrase('laundry');
     }
-    const ph = { index: 'quiet', thumb: 'thanks', pray: 'sorry', ok: 'ok' }[f.pose] || (mode === 'next' && f.pose === 'open' && f.edge ? 'sorry' : '');                // 자주 쓰는 말
+    const ph = { index: 'quiet', thumb: 'thanks', pray: 'sorry', ok: 'ok' }[f.pose] || (mode === 'next' && f.pose === 'open' && f.edge ? 'sorry' : '');
     if (ph && (mode === 'next' || (mode === 'send' && (S.phase === 'idle' || S.phase === 'open')))) {
       if (S.ph !== ph) { S.ph = ph; S.phSince = now; }
       else if (now - S.phSince > 500 && now > (S.phGuard || 0)) { S.phGuard = now + 1800; cb.onPhrase && cb.onPhrase(ph); }
@@ -101,7 +99,7 @@ const Gesture = (() => {
     if (now < S.guard) return;
     const P = S.phase;
     if (S.phase !== S.last) { S.last = S.phase; cb.onPhase && cb.onPhase(S.phase); }
-    if (mode === 'call') {                                   // 주먹 → 손바닥 → 끌어당기기
+    if (mode === 'call') {
       if (P === 'idle') { if (hold(open, now, 250)) { S.phase = 'open'; S.since = 0; } }
       else if (P === 'open') { if (hold(fist, now, 250)) { S.phase = 'pull'; S.s0 = S.size; S.since = 0; } }
       else if (P === 'pull') {
@@ -109,12 +107,12 @@ const Gesture = (() => {
         cb.onProgress && cb.onProgress(p);
         if (p >= 1) { S.phase = 'done'; cb.onArrive && cb.onArrive(); }
       }
-    } else if (mode === 'reveal') {                          // 손바닥을 펼치면 보인다
+    } else if (mode === 'reveal') {
       if (hold(open, now, 350)) { S.phase = 'done'; cb.onReveal && cb.onReveal(); }
-    } else if (mode === 'next') {                            // 주먹 → 손바닥
+    } else if (mode === 'next') {
       if (P === 'idle') { if (hold(fist, now, 250)) { S.phase = 'fist'; S.since = 0; } }
       else if (P === 'fist' && hold(open, now, 200)) { S.phase = 'done'; cb.onNext && cb.onNext(); }
-    } else if (mode === 'send') {                            // 손바닥 → 주먹 → 앞으로 → 손바닥
+    } else if (mode === 'send') {
       if (P === 'idle') { if (hold(open, now, 250)) { S.phase = 'open'; S.since = 0; } }
       else if (P === 'open') { if (hold(fist, now, 200)) { S.phase = 'armed'; S.s0 = S.size; S.since = 0; cb.onGrab && cb.onGrab(); } }
       else if (P === 'armed') { S.s0 = Math.min(S.s0, S.size); cb.onExtend && cb.onExtend(Math.max(0, Math.min(1, (S.size / S.s0 - 1) / 0.25))); if (S.size > S.s0 * 1.08) { S.phase = 'extended'; S.ext = 0; } else if (hold(!fist, now, 700)) { S.phase = 'done'; cb.onThrow && cb.onThrow(); } }

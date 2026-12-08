@@ -5,7 +5,6 @@ const Voice = (() => {
   let actx = null;
   const ac = () => actx || (actx = new (window.AudioContext || window.webkitAudioContext)());
 
-  /* 피치 변환 (지연선 두 개를 번갈아 읽는 방식: 길이는 그대로, 높낮이만 바뀐다) */
   function pitchShift(x, ratio, sr) {
     const win = Math.floor(sr * 0.06), y = new Float32Array(x.length), rate = 1 - ratio;
     let phase = 0;
@@ -37,13 +36,12 @@ const Voice = (() => {
     const x = (await off.startRendering()).getChannelData(0).slice();
     let peak = 0; for (let i = 0; i < x.length; i++) peak = Math.max(peak, Math.abs(x[i]));
     const g = peak > 0.001 ? 0.85 / peak : 1; for (let i = 0; i < x.length; i++) x[i] *= g;
-    const ratio = Math.random() < 0.5 ? 0.72 : 1.38;                       // 낮고 걸걸하게, 또는 높고 가볍게
+    const ratio = Math.random() < 0.5 ? 0.72 : 1.38;
     const y = pitchShift(x, ratio, SR);
-    for (let i = 0; i < y.length; i++) y[i] = Math.tanh(y[i] * 1.3) * 0.85;   // 살짝 눌러서 원래 소리의 특징을 더 흐린다
+    for (let i = 0; i < y.length; i++) y[i] = Math.tanh(y[i] * 1.3) * 0.85;
     return wavDataURL(y, SR);
   }
 
-  /* 녹음 시작. 반환: { stop(): Promise<{audio, dur}|null>, cancel() } */
   async function record(onLevel) {
     if (!navigator.mediaDevices || !window.MediaRecorder) throw new Error('unsupported');
     const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
@@ -79,15 +77,5 @@ const Voice = (() => {
   }
   function stop() { if (cur) { cur.pause(); cur = null; } }
 
-  /* 예시 음성 메시지: 웅얼거리는 소리를 직접 합성해서 만든다 */
-  function synthSample() {
-    const f0s = [138, 172, 124, 158, 132], dur = 0.3, n = Math.floor(SR * dur * f0s.length), x = new Float32Array(n);
-    for (let s = 0; s < f0s.length; s++) for (let i = 0; i < SR * dur; i++) {
-      const t = i / SR, f = f0s[s] * (1 + 0.03 * Math.sin(2 * Math.PI * 5.5 * t)), env = Math.sin(Math.PI * i / (SR * dur)) ** 0.7; let v = 0;
-      for (let k = 1; k <= 14; k++) { const fk = k * f; v += Math.sin(2 * Math.PI * fk * t * 1) / k * (Math.exp(-(((fk - 700) / 320) ** 2)) + 0.6 * Math.exp(-(((fk - 1250) / 380) ** 2))); }
-      x[s * SR * dur + i] = v * env * 0.5;
-    }
-    return wavDataURL(pitchShift(x, 0.78, SR), SR);
-  }
-  return { record, play, stop, synthSample };
+  return { record, play, stop };
 })();
