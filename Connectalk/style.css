@@ -5,7 +5,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;ba
 #stage{position:fixed;inset:0;overflow:hidden;touch-action:none}
 #rope{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
-/* 컵 */
 #hub{position:absolute;inset:0;pointer-events:none}
 .hubCup{position:absolute;left:0;top:0;transform-origin:50% 50%;filter:url(#wobble)}
 #hub.wiggle .hubCup{animation:wig .16s ease-in-out 6}
@@ -18,7 +17,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;ba
 #cup.rec #ring{animation:pulse 1s ease-out infinite}
 @keyframes pulse{0%{opacity:.8;transform:scale(.75)}100%{opacity:0;transform:scale(1.45)}}
 
-/* 쪽지 */
 #paper{position:absolute;left:50%;top:0;width:min(86%,380px);z-index:4;background:var(--card);border:3px solid var(--ink);border-radius:7px 13px 9px 15px;padding:30px 20px 18px;box-shadow:5px 6px 0 rgba(27,26,25,.16);rotate:-1.2deg;transform:translateX(-50%)}
 #paper[hidden]{display:none}
 #paper.pop{animation:pop .42s cubic-bezier(.2,1.3,.4,1)}
@@ -50,7 +48,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;ba
 .chip.on{background:var(--ink);color:var(--card)}
 .grow{flex:1}
 
-/* 음성 쪽지 */
 .voice{display:flex;align-items:center;gap:16px;min-height:116px}
 .play{flex:none;width:62px;height:62px;border-radius:50%;border:3px solid var(--ink);background:transparent;cursor:pointer;position:relative}
 .play::before{content:"";position:absolute;left:24px;top:17px;border-left:20px solid var(--ink);border-top:13px solid transparent;border-bottom:13px solid transparent}
@@ -65,7 +62,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;ba
 #toast{position:absolute;left:50%;top:auto;bottom:168px;transform:translate(-50%,10px);font-size:25px;background:var(--ink);color:var(--card);padding:4px 20px 8px;border-radius:999px;opacity:0;pointer-events:none;transition:.35s;max-width:84vw;text-align:center;z-index:12}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
-/* 카메라 */
 #camBox{position:absolute;right:12px;bottom:12px;width:min(36%,130px);aspect-ratio:4/3;border-radius:14px 22px 16px 20px;overflow:hidden;border:3px solid var(--ink);z-index:8;background:#000}
 #camBox[hidden]{display:none}
 #cam{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
@@ -84,9 +80,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;ba
 @keyframes stampIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.5) rotate(-12deg)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08) rotate(-4deg)}25%{transform:translate(-50%,-50%) scale(1) rotate(-4deg)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}}
 @keyframes draw{to{stroke-dashoffset:0}}
 #msgText[hidden]{display:none}
-#err{position:fixed;left:8px;right:8px;top:56px;z-index:99;background:#fff;border:2px solid #1b1a19;padding:6px 10px;font-size:16px;word-break:break-all}
 
-/* 입 / 귀 */
 .face{position:absolute;left:0;top:0;z-index:3;pointer-events:none;transition:opacity .4s}
 .face svg{display:block;width:100%;overflow:visible;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:url(#wobble)}
 .face .f{fill:var(--card)}
@@ -97,7 +91,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;ba
 .face.swap svg{animation:facePop .45s cubic-bezier(.2,1.4,.4,1)}
 @keyframes wv{0%{opacity:0}35%{opacity:1}100%{opacity:0}}
 @keyframes facePop{0%{transform:scale(.4) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
-/* 자주 쓰는 말 */
 .replies{display:flex;flex-wrap:nowrap;gap:5px;margin-top:12px}
 .chip.rep{font-size:17px;padding:3px 4px;white-space:nowrap;flex:1 1 0;min-width:0;text-align:center}
 .chip.rep .e{filter:grayscale(1);margin-right:6px}
@@ -108,7 +101,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;ba
 #toast{font-size:22px;max-width:92%;border-radius:28px;line-height:1.25}
 
 #dots{display:block;text-align:center;font-size:22px;color:var(--soft);margin-bottom:10px;min-height:0;letter-spacing:.04em}
-/* 노트북·태블릿에서도 폰 화면 크기로 보여준다 (프레임 없이 가운데 정렬) */
 @media (min-width:600px){
   #stage{inset:auto;left:50%;top:0;transform:translateX(-50%);height:100vh;width:min(100vw,calc(100vh * 0.58))}
   #camBox{width:min(36%,130px)}
@@ -128,3 +120,8 @@ body.cam #hint{right:164px}
 #guideBtn{position:absolute;right:14px;top:16px;z-index:9;font-size:15px;line-height:1;height:24px;padding:0 10px;border:1.5px solid var(--soft);color:var(--soft);background:transparent;opacity:.6}
 #guideBtn.on{opacity:.85}
 #toast{white-space:pre-line}
+#meBtn{position:absolute;right:92px;top:16px;z-index:9;font-size:15px;line-height:1;height:24px;padding:0 10px;border:1.5px solid var(--soft);color:var(--soft);background:transparent;opacity:.85}
+#who{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(245,242,234,.94)}
+#who[hidden]{display:none}
+#who div{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(70%,260px)}
+#who .chip{font-size:30px;padding:14px 0;border-radius:16px}
