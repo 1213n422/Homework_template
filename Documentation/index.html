@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation</title>
+<style>
+  :root { --ink:#111; --soft:#8a8a8a; --line:#e6e6e6; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { color: var(--ink); background: #fff; line-height: 1.7; font-size: 15px; word-break: keep-all;
+    font-family: -apple-system, "Helvetica Neue", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 64px 28px 96px; }
+  .label { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); }
+  h1 { font-size: 34px; font-weight: 600; line-height: 1.25; margin: 10px 0 14px; }
+  .lead { color: #444; font-size: 17px; }
+  .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 36px 0 8px; padding: 18px 0; border-block: 1px solid var(--line); }
+  .meta dt { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+  .meta dd { font-size: 14px; }
+  section { margin-top: 56px; }
+  h2 { font-size: 11px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); margin-bottom: 18px; break-after: avoid; }
+  h3 { font-size: 20px; font-weight: 600; margin-bottom: 8px; break-after: avoid; }
+  p + p { margin-top: 12px; }
+  figure { margin: 24px 0 0; break-inside: avoid; }
+  figure img, figure video, .ph { display: block; width: 100%; border-radius: 4px; background: #f3f3f3; }
+  .ph { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; color: var(--soft); font-size: 12px; letter-spacing: .1em; }
+  figcaption { margin-top: 8px; font-size: 12px; color: var(--soft); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid figure { margin: 24px 0 0; }
+  .grid .ph { aspect-ratio: 4 / 3; }
+  .bar { position: fixed; right: 18px; top: 16px; }
+  .bar button { font: inherit; font-size: 12px; padding: 6px 14px; border: 1px solid var(--ink); background: #fff; border-radius: 99px; cursor: pointer; }
+  .bar button:hover { background: var(--ink); color: #fff; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 28px; } }
+  @page { size: A4; margin: 18mm 16mm; }
+  @media print {
+    .bar { display: none; }
+    main { max-width: none; padding: 0; }
+    body { font-size: 11pt; }
+    section { margin-top: 28pt; }
+    video { display: none; }
+    figure.video::after { content: "▶ 영상은 웹 버전에서 볼 수 있어요"; display: block; margin-top: 6px; font-size: 9pt; color: var(--soft); }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="bar"><button onclick="window.print()">PDF로 저장</button></div>
+<main>
+
+  <p class="label">Documentation</p>
+  <h1>작품 제목</h1>
+  <p class="lead">작품을 한두 문장으로 소개해요.</p>
+  <dl class="meta">
+    <div><dt>Year</dt><dd>2026</dd></div>
+    <div><dt>Role</dt><dd>Design · Development</dd></div>
+    <div><dt>Tools</dt><dd>HTML · CSS · JavaScript</dd></div>
+  </dl>
+
+  <section>
+    <h2>01 Overview</h2>
+    <h3>기획 의도</h3>
+    <p>왜 이 작품을 만들었는지, 어떤 문제를 풀고 싶었는지 적어요.</p>
+    <figure>
+      <div class="ph">IMAGE</div>
+      <figcaption>Fig. 1 이미지 설명</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>02 Process</h2>
+    <h3>제작 과정</h3>
+    <p>스케치, 시안, 개발 과정을 순서대로 적어요.</p>
+    <div class="grid">
+      <figure><div class="ph">IMAGE</div><figcaption>Fig. 2 이미지 설명</figcaption></figure>
+      <figure><div class="ph">IMAGE</div><figcaption>Fig. 3 이미지 설명</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>03 Demo</h2>
+    <h3>시연 영상</h3>
+    <figure class="video">
+      <div class="ph">VIDEO</div>
+      <figcaption>Video 1 영상 설명</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>04 Result</h2>
+    <h3>결과와 배운 점</h3>
+    <p>완성된 모습과 아쉬운 점, 배운 점을 적어요.</p>
+  </section>
+
+</main>
+</body>
+</html>
