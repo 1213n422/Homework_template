@@ -40,7 +40,8 @@
   figcaption { margin-top: 10px; font-size: 15px; font-weight: 600; line-height: 1.5; }
   figcaption small { display: block; margin-top: 4px; color: #666; font-size: 13px; font-weight: 400; line-height: 1.6; }
   .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .pair { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+  .pair { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .desc { margin-top: 10px; font-size: 14px; color: #444; line-height: 1.8; }
   .gap { margin-top: 28px; }
   @media (max-width: 900px) {
     section { grid-template-columns: 1fr; }
@@ -63,7 +64,7 @@
 
   <p class="label">Documentation</p>
   <h1>Connectalk</h1>
-  <p class="lead">손으로 컵을 당기고 던져서, 불편함을 익명으로 전하는 종이컵 전화기.</p>
+  <p class="lead">불편함을 익명으로 전하는 종이컵 전화기</p>
   <dl class="meta">
     <div><dt>Year</dt><dd>2026</dd></div>
     <div><dt>Target</dt><dd>쉐어하우스 구성원 4명</dd></div>
@@ -81,7 +82,7 @@
       </div>
       <div class="block">
         <h3>컨셉</h3>
-        <p class="key">종이컵 전화기를 닮은 익명 메시지 웹앱</p>
+        <p class="key">종이컵 전화기를 통한 익명 메시지 웹앱</p>
         <p>컵을 당기면 이웃이 남긴 쪽지가 도착하고, 컵을 던지면 쪽지가 전달됩니다. 텍스트와 음성 중 원하는 방식으로 남길 수 있으며, 음성은 변조해 목소리를 감춥니다.</p>
       </div>
       <div class="block">
@@ -93,9 +94,9 @@
         </ul>
       </div>
       <div class="cols">
-        <div><h3>대상</h3><p>쉐어하우스 구성원 4명</p></div>
-        <div><h3>언제 · 어디서</h3><p>공용 공간을 쓰다 문제나 전달 사항이 생겼을 때</p><p>거실, 주방, 세탁실 등</p></div>
-        <div><h3>어떤 상태에서</h3><ul><li>주방이 정리되지 않았을 때</li><li>벌레가 나와서 알려야 할 때</li><li>남는 음식을 나누고 싶을 때</li></ul></div>
+        <div><h3>대상</h3><p>쉐어하우스 구성원 4명 (101호 ~ 104호)</p></div>
+        <div><h3>언제 · 어디서</h3><ul><li>공용 공간을 쓰다 문제나 전달 사항이 생겼을 때</li><li>거실, 주방, 세탁실 등</li></ul></div>
+        <div><h3>어떤 상태에서 · 예시</h3><ul><li>주방이 정리되지 않았을 때</li><li>벌레가 나와서 알려야 할 때</li><li>남는 음식을 나누고 싶을 때</li></ul></div>
       </div>
     </div>
   </section>
@@ -123,16 +124,10 @@
   <section>
     <h2>03<b>피드백과 발전</b></h2>
     <div>
-      <p class="key">피드백을 받고 더한 세 가지</p>
       <div class="pair">
-        <figure><div class="ph sq">IMAGE</div><figcaption><em>01</em> 자주 쓰는 말 → 대표 동작<small>검지만 펴기: 조용히 해주세요<br>손으로 원 그리기: 빨래 빼주세요</small></figcaption></figure>
-        <figure><div class="ph sq">IMAGE</div><figcaption><em>02</em> 답장<small>엄지척: 감사합니다<br>합장: 죄송합니다<br>OK: 넵</small></figcaption></figure>
-        <figure><div class="ph sq">IMAGE</div><figcaption><em>03</em> 컵에 입과 귀<small>읽을 때는 내 쪽이 귀, 쓸 때는 내 쪽이 입</small></figcaption></figure>
-      </div>
-      <div class="cols">
-        <div><h3>자주 쓰는 말</h3><p>같은 말을 반복해서 적는 번거로움을 줄이기 위해, 자주 쓰는 말을 대표 동작 하나로 넣을 수 있게 했습니다.</p></div>
-        <div><h3>답장</h3><p>읽은 쪽지에 짧게 답할 수 있습니다. 답장은 원래 보낸 사람에게만 전달되며, 누구인지는 드러나지 않습니다.</p></div>
-        <div><h3>입과 귀</h3><p>컵에 입과 귀를 그려 누가 말하고 누가 듣는지 보여 줍니다. 종이컵 전화기의 느낌을 더 직관적으로 살렸습니다.</p></div>
+        <figure><div class="ph sq">IMAGE</div><figcaption><em>01</em> 자주 쓰는 말 → 대표 동작<small>검지만 펴기: 조용히 해주세요<br>손으로 원 그리기: 빨래 빼주세요</small></figcaption><p class="desc">같은 말을 반복해서 적는 번거로움을 줄이기 위해, 자주 쓰는 말을 대표 동작 하나로 넣을 수 있게 했습니다.</p></figure>
+        <figure><div class="ph sq">IMAGE</div><figcaption><em>02</em> 답장 기능<small>엄지척: 감사합니다<br>합장: 죄송합니다<br>OK: 넵</small></figcaption><p class="desc">읽은 쪽지에 짧게 답할 수 있습니다. 답장은 원래 보낸 사람에게만 전달되며, 누구인지는 드러나지 않습니다.</p></figure>
+        <figure><div class="ph sq">IMAGE</div><figcaption><em>03</em> 입과 귀 아이콘<small>읽을 때는 내 쪽이 귀, 쓸 때는 내 쪽이 입</small></figcaption><p class="desc">컵에 입과 귀를 그려 누가 말하고 누가 듣는지 보여 줍니다. 종이컵 전화기의 느낌을 더 직관적으로 살렸습니다.</p></figure>
       </div>
     </div>
   </section>
@@ -140,8 +135,8 @@
   <section>
     <h2>04<b>실사용 영상</b></h2>
     <div>
-      <figure><div class="ph wide">VIDEO</div><figcaption>사용 장면<small>상황이 드러나는 실사용 영상</small></figcaption></figure>
-      <figure class="gap"><div class="ph wide">VIDEO</div><figcaption>화면 녹화<small>스크린 녹화를 포함한 편집 영상</small></figcaption></figure>
+      <figure><div class="ph wide">VIDEO</div><figcaption>실사용 영상</figcaption></figure>
+      <figure class="gap"><div class="ph wide">IMAGE</div><figcaption>화면 이미지</figcaption></figure>
     </div>
   </section>
 
