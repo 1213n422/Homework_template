@@ -1,138 +1,106 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
-<title>Connectalk · Documentation</title>
+<meta charset="UTF-8" />
+<!-- 모바일 필수: 이 태그가 없으면 폰에서 PC용 화면처럼 축소되어 터치가 스크롤/확대로 해석됨 -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>Archive</title>
 <style>
-  :root { --ink:#111; --soft:#8a8a8a; --line:#e6e6e6; --title:"Gaegu","Nanum Pen Script","Noto Sans KR","Apple SD Gothic Neo",sans-serif; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { color: var(--ink); background: #fff; line-height: 1.8; font-size: 16px; word-break: keep-all;
+  :root { --ink:#111; --soft:#9a9a9a; --line:#e8e8e8; --bg:#fff; --menu:200px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  /* 허브 페이지는 스크롤/선택되지 않게 고정 (아이폰에서 터치가 페이지 스크롤로 새는 것 방지) */
+  html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--bg); color: var(--ink);
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
     font-family: -apple-system, "Helvetica Neue", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
-  main { max-width: 1240px; margin: 0 auto; padding: 56px 3.5vw 96px; }
-  .label { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); }
-  h1 { font-family: var(--title); font-size: 88px; font-weight: 700; line-height: 1.05; margin: 14px 0 18px; }
-  .lead { color: #666; font-size: 20px; padding-bottom: 56px; border-bottom: 1px solid var(--ink); }
-  section { margin-top: 64px; display: grid; grid-template-columns: 200px 1fr; gap: 24px 40px; }
-  h2 { font-size: 11px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); padding-top: 6px; }
-  h2 b { display: block; margin-top: 6px; font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: 0; text-transform: none; color: var(--ink); }
-  h3 { font-size: 13px; font-weight: 500; letter-spacing: .08em; color: var(--soft); margin-bottom: 10px; }
-  h4 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
-  .key { font-size: 22px; font-weight: 700; line-height: 1.45; margin-bottom: 10px; }
-  .block { padding-bottom: 28px; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
-  li + li { margin-top: 4px; }
-  figcaption em { font-style: normal; font-size: 11px; letter-spacing: .1em; color: var(--soft); margin-right: 6px; }
-  .feat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 12px; }
-  .feat > div { padding-top: 14px; border-top: 2px solid var(--ink); }
-  .feat p { font-size: 14px; color: #444; }
-  p + p, p + ul { margin-top: 10px; }
-  ul { padding-left: 18px; }
-  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 32px; }
-  .block + .cols { margin-top: 0; }
-  figure { break-inside: avoid; }
-  figure img, figure video, .ph { display: block; width: 100%; border-radius: 4px; background: #f3f3f3; }
-  .ph { aspect-ratio: 9 / 16; display: flex; align-items: center; justify-content: center; color: var(--soft); font-size: 12px; letter-spacing: .1em; }
-  .ph.wide { aspect-ratio: 16 / 9; }
-  .ph.sq { aspect-ratio: 4 / 3; }
-  figcaption { margin-top: 12px; font-size: 17px; font-weight: 700; line-height: 1.5; }
-  figcaption small { display: block; margin-top: 4px; color: #666; font-size: 13px; font-weight: 400; line-height: 1.6; }
-  .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .pair { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .desc { margin-top: 10px; font-size: 14px; color: #444; line-height: 1.8; }
-  .gap { margin-top: 28px; }
-  @media (max-width: 900px) {
-    section { grid-template-columns: 1fr; }
-    .cols, .pair, .feat { grid-template-columns: 1fr; }
-    .shots { grid-template-columns: 1fr 1fr; }
-    h1 { font-size: 60px; } h2 b { font-size: 20px; }
-  }
-  @page { size: A4; margin: 16mm; }
-  @media print {
-    main { max-width: none; padding: 0; }
-    body { font-size: 10.5pt; }
-    section { margin-top: 26pt; grid-template-columns: 120pt 1fr; }
-    video { display: none; }
-    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* 왼쪽 목록 */
+  #menu { position: fixed; inset: 0 auto 0 0; width: var(--menu); padding: 28px 24px; background: var(--bg); border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; z-index: 10; }
+  #menu h1 { font-size: 11px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); margin-bottom: 36px; }
+  #menu ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  #menu button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; align-items: baseline; gap: 12px;
+    padding: 9px 0; font-size: 14px; color: var(--soft); transition: color .2s; }
+  #menu button i { font-style: normal; font-size: 10px; letter-spacing: .08em; width: 16px; flex: none; }
+  #menu button:hover { color: var(--ink); }
+  #menu button.on { color: var(--ink); }
+  #menu button.on span { border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
+  #menu footer { margin-top: auto; font-size: 10px; letter-spacing: .08em; color: var(--soft); }
+
+  /* 작품 보는 영역 */
+  #stage { position: fixed; inset: 0 0 0 var(--menu); overflow: hidden; background: #fff; }
+  #viewer { display: block; width: 100%; height: 100%; border: 0; }
+
+  /* 새 탭으로 여는 작품 안내 */
+  #note { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+  #note[hidden] { display: none; }
+  #note p { font-size: 12px; letter-spacing: .1em; color: var(--soft); }
+  #note a { font-size: 15px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; cursor: pointer; }
+
+  /* 폰 화면: 목록은 숨겨 두고 작은 버튼으로 연다 */
+  #toggle { display: none; }
+  @media (max-width: 700px) {
+    #stage { left: 0; }
+    #menu { width: 100%; transform: translateY(-100%); transition: transform .35s cubic-bezier(.2,.8,.2,1); border-right: 0; padding-top: 72px; }
+    #menu.open { transform: none; }
+    #menu button { font-size: 22px; padding: 12px 0; }
+    #menu button i { font-size: 11px; }
+    #toggle { display: block; position: fixed; z-index: 20; left: 14px; top: calc(12px + env(safe-area-inset-top)); width: 34px; height: 34px; border: 0; background: rgba(255,255,255,.0); cursor: pointer; }
+    #toggle::before, #toggle::after { content: ""; position: absolute; left: 8px; right: 8px; height: 1.5px; background: var(--ink); transition: transform .3s, top .3s; }
+    #toggle::before { top: 13px; } #toggle::after { top: 20px; }
+    #toggle.open::before { top: 16px; transform: rotate(45deg); } #toggle.open::after { top: 16px; transform: rotate(-45deg); }
   }
 </style>
 </head>
 <body>
-<main>
+  <button id="toggle" aria-label="목록"></button>
 
-  <p class="label">Documentation</p>
-  <h1>Connectalk</h1>
-  <p class="lead">불편함을 익명으로 전하는 종이컵 전화기</p>
+  <nav id="menu">
+    <h1>Archive</h1>
+    <ul id="list"></ul>
+    <footer>Interactive Design</footer>
+  </nav>
 
-  <section>
-    <h2>01<b>컨셉 · 대상 · 맥락</b></h2>
-    <div>
-      <div class="block">
-        <h3>배경</h3>
-        <p class="key">말하기 어려운 불편함</p>
-        <p>공용 공간에서는 사소한 문제가 반복해서 생깁니다. 누가 그랬는지 특정하기 어렵고 단톡방에 매번 말하기도 부담스러워서, 익명성이 보장되지 않는 환경에서는 불편함을 솔직하게 전하기가 쉽지 않습니다.</p>
-      </div>
-      <div class="block">
-        <h3>컨셉</h3>
-        <p class="key">종이컵 전화기를 통한 익명 메시지 웹앱</p>
-        <p>컵을 당기면 이웃이 남긴 쪽지가 도착하고, 컵을 던지면 쪽지가 전달됩니다. 텍스트와 음성 중 원하는 방식으로 남길 수 있으며, 음성은 변조해 목소리를 감춥니다.</p>
-      </div>
-      <div class="block">
-        <h3>목표</h3>
-        <ul>
-          <li>불편사항 전달의 심리적 부담 감소</li>
-          <li>익명성을 통한 자유로운 의사소통</li>
-          <li>친근하고 재미있는 소통 경험</li>
-        </ul>
-      </div>
-      <div class="cols">
-        <div><h3>대상</h3><p>쉐어하우스 구성원 4명 (101호 ~ 104호)</p></div>
-        <div><h3>언제 · 어디서</h3><ul><li>공용 공간을 쓰다 문제나 전달 사항이 생겼을 때</li><li>거실, 주방, 세탁실 등</li></ul></div>
-        <div><h3>어떤 상태에서 · 예시</h3><ul><li>주방이 정리되지 않았을 때</li><li>벌레가 나와서 알려야 할 때</li><li>남는 음식을 나누고 싶을 때</li></ul></div>
-      </div>
-    </div>
-  </section>
+  <div id="stage">
+    <!-- 카메라·마이크·폰 모션을 쓰는 작품(Connectalk 등)을 위해 권한을 열어 둔다 -->
+    <iframe id="viewer" allow="camera; microphone; accelerometer; gyroscope; autoplay; fullscreen"></iframe>
+    <div id="note" hidden><p></p><a id="open" target="_blank" rel="noopener">새 탭에서 열기 ↗</a></div>
+  </div>
 
-  <section>
-    <h2>02<b>화면</b></h2>
-    <div>
-      <h3>사용 과정</h3>
-      <div class="shots">
-        <figure><div class="ph">SCREEN</div><figcaption><em>01</em> 종이컵 불러오기<small>손바닥을 펼친 뒤 주먹을 쥐고 뒤로 당기기</small></figcaption></figure>
-        <figure><div class="ph">SCREEN</div><figcaption><em>02</em> 메시지 확인하기<small>다른 사람이 남긴 메시지 확인</small></figcaption></figure>
-        <figure><div class="ph">SCREEN</div><figcaption><em>03</em> 메시지 작성하기<small>텍스트·음성 선택, 긴급 여부 선택</small></figcaption></figure>
-        <figure><div class="ph">SCREEN</div><figcaption><em>04</em> 종이컵 보내기<small>주먹을 쥔 채 팔을 앞으로 뻗으며 손바닥 펼치기</small></figcaption></figure>
-      </div>
-      <h3 class="gap">세부 기능</h3>
-      <div class="feat">
-        <div><h4>메시지 유무 표시</h4><p>실의 팽팽함으로 메시지 유무 표시</p></div>
-        <div><h4>메시지 우선 순위</h4><p>긴급 메시지 → 오래된 메시지 순</p></div>
-        <div><h4>긴급 메시지 표시</h4><p>긴급 메시지가 오면 컵이 진동</p></div>
-        <div><h4>익명 메시지 전달</h4><p>발신자 정보 없음 · 음성 변조</p></div>
-      </div>
-    </div>
-  </section>
+<script>
+  // 위에서 아래로 보이는 순서. dir은 실제 폴더 이름(공백·쉼표 그대로)이다.
+  const WORKS = [
+    { name: 'Dynamic Balance', dir: 'Dynamic Balance' },
+    { name: 'Delete, Delete',  dir: 'Delete, Delete' },
+    { name: 'Noodle Doodle',   dir: 'Noodle Doodle' },
+    { name: 'Connectalk',      url: 'https://connectalk-share.netlify.app/', tab: true },
+    { name: 'Documentation',   dir: 'Documentation' },
+  ];
 
-  <section>
-    <h2>03<b>피드백과 발전</b></h2>
-    <div>
-      <div class="pair">
-        <figure><div class="ph sq">IMAGE</div><figcaption><em>01</em> 자주 쓰는 말 → 대표 동작<small>검지만 펴기: 조용히 해주세요<br>손으로 원 그리기: 빨래 빼주세요</small></figcaption><p class="desc">같은 말을 반복해서 적는 번거로움을 줄이기 위해, 자주 쓰는 말을 대표 동작 하나로 넣을 수 있게 했습니다.</p></figure>
-        <figure><div class="ph sq">IMAGE</div><figcaption><em>02</em> 답장 기능<small>엄지척: 감사합니다<br>합장: 죄송합니다<br>OK: 넵</small></figcaption><p class="desc">읽은 쪽지에 짧게 답할 수 있습니다. 답장은 원래 보낸 사람에게만 전달되며, 누구인지는 드러나지 않습니다.</p></figure>
-        <figure><div class="ph sq">IMAGE</div><figcaption><em>03</em> 입과 귀 아이콘<small>읽을 때는 내 쪽이 귀, 쓸 때는 내 쪽이 입</small></figcaption><p class="desc">컵에 입과 귀를 그려 누가 말하고 누가 듣는지 보여 줍니다. 종이컵 전화기의 느낌을 더 직관적으로 살렸습니다.</p></figure>
-      </div>
-    </div>
-  </section>
+  const list = document.getElementById('list'), viewer = document.getElementById('viewer'), menu = document.getElementById('menu'), note = document.getElementById('note'), openLink = document.getElementById('open'), toggle = document.getElementById('toggle');
 
-  <section>
-    <h2>04<b>실사용 영상</b></h2>
-    <div>
-      <figure><div class="ph wide">VIDEO</div><figcaption>실사용 영상</figcaption></figure>
-      <figure class="gap"><div class="ph wide">IMAGE</div><figcaption>화면 이미지</figcaption></figure>
-    </div>
-  </section>
+  function load(i, fromClick) {
+    const w = WORKS[i]; if (!w) return;
+    const url = w.url || w.dir.split('/').map(encodeURIComponent).join('/') + '/index.html';
+    note.hidden = !w.tab;
+    if (w.tab) {
+      viewer.removeAttribute('src'); note.querySelector('p').textContent = w.name + ' · 카메라와 마이크를 써서 새 탭에서 열려요'; openLink.href = url;
+      if (fromClick) window.open(url, '_blank', 'noopener');
+    } else viewer.src = url;
+    [...list.querySelectorAll('button')].forEach((b, k) => b.classList.toggle('on', k === i));
+    try { history.replaceState(null, '', '#' + i); } catch (e) { }
+    menu.classList.remove('open'); toggle.classList.remove('open');
+  }
 
-</main>
+  WORKS.forEach((w, i) => {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.innerHTML = '<i>' + String(i + 1).padStart(2, '0') + '</i><span></span>'; b.querySelector('span').textContent = w.name;
+    b.onclick = () => load(i, true); li.appendChild(b); list.appendChild(li);
+  });
+  toggle.onclick = () => { menu.classList.toggle('open'); toggle.classList.toggle('open'); };
+
+  // 새로고침해도 보던 작품이 유지된다. 처음에는 첫 번째 작품.
+  const start = parseInt(location.hash.slice(1), 10);
+  load(start >= 0 && start < WORKS.length ? start : 0);
+</script>
 </body>
 </html>
