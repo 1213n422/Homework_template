@@ -72,14 +72,15 @@
     { name: 'Dynamic Balance', dir: 'Dynamic Balance' },
     { name: 'Delete, Delete',  dir: 'Delete, Delete' },
     { name: 'Noodle Doodle',   dir: 'Noodle Doodle' },
-    { name: 'Connectalk',      dir: 'Connectalk', tab: true },   // tab: true → 새 탭에서 연다 (카메라·마이크 권한이 iframe에서 막힐 때). iframe으로 보려면 지우세요.
+    { name: 'Connectalk',      url: 'https://connectalk-share.netlify.app/', tab: true },
+    { name: 'Documentation',   dir: 'Documentation' },
   ];
 
   const list = document.getElementById('list'), viewer = document.getElementById('viewer'), menu = document.getElementById('menu'), note = document.getElementById('note'), openLink = document.getElementById('open'), toggle = document.getElementById('toggle');
 
   function load(i, fromClick) {
     const w = WORKS[i]; if (!w) return;
-    const url = w.dir.split('/').map(encodeURIComponent).join('/') + '/index.html';
+    const url = w.url || w.dir.split('/').map(encodeURIComponent).join('/') + '/index.html';
     note.hidden = !w.tab;
     if (w.tab) {
       viewer.removeAttribute('src'); note.querySelector('p').textContent = w.name + ' · 카메라와 마이크를 써서 새 탭에서 열려요'; openLink.href = url;
